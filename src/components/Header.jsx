@@ -1,0 +1,7 @@
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import Logo from './Logo'
+const links=[['Explore trips','/trips'],['Destinations','/destinations'],['Travel styles','/categories'],['Our story','/about'],['Journal','/blog']]
+export default function Header(){const [open,setOpen]=useState(false);return <header className="site-header"><div className="container nav-wrap"><Logo/><nav className="desktop-nav">{links.map(([label,to])=><NavLink key={to} to={to} className={({isActive})=>isActive?'nav-link active':'nav-link'}>{label}</NavLink>)}</nav><div className="nav-actions"><Link className="btn btn-primary btn-small nav-cta" to="/custom-trip">Plan your trip <ArrowUpRight size={16}/></Link><button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}}>{links.map(([label,to])=><Link key={to} to={to} onClick={()=>setOpen(false)}>{label}<ChevronDown size={16}/></Link>)}<Link to="/custom-trip" className="btn btn-primary" onClick={()=>setOpen(false)}>Plan your trip <ArrowUpRight size={16}/></Link></motion.nav>}</AnimatePresence></header>}
